@@ -1,0 +1,1 @@
+public class ArrayRace {static long total=0;public static void main(String[] a)throws Exception{int[] x=new int[100000];java.util.Arrays.fill(x,1);Thread[] t=new Thread[4];for(int k=0;k<4;k++){int from=k*25000,to=from+25000;t[k]=new Thread(()->{for(int i=from;i<to;i++)total+=x[i];});t[k].start();}for(Thread z:t)z.join();System.out.println("Unsynchronized total="+total);}}

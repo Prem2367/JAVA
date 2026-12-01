@@ -1,0 +1,6 @@
+import java.util.concurrent.*;
+public class MiniBank {
+    static class Account{final String number;long balance;Account(String n,long b){number=n;balance=b;}synchronized void deposit(long a){balance+=a;}synchronized boolean withdraw(long a){if(a>balance)return false;balance-=a;return true;}}
+    static class TransactionProcessor{ExecutorService pool=Executors.newFixedThreadPool(4);void submit(Runnable r){pool.execute(r);}void stop()throws InterruptedException{pool.shutdown();pool.awaitTermination(10,TimeUnit.SECONDS);}}
+    static void safeTransfer(Account a,Account b,long amount){Account first=a.number.compareTo(b.number)<0?a:b;Account second=first==a?b:a;synchronized(first){synchronized(second){if(a.balance>=amount){a.balance-=amount;b.balance+=amount;}}}}
+    public static void main(String[] args)throws Exception{Account a=new Account("AC0001",5000),b=new Account("AC0002",5000);TransactionProcessor p=new TransactionProcessor();for(int i=0;i<10;i++){p.submit(()->a.deposit(100));p.submit(()->b.withdraw(50));}p.stop();System.out.println(a.balance+" "+b.balance);Thread x=new Thread(()->safeTransfer(a,b,100)),y=new Thread(()->safeTransfer(b,a,100));x.start();y.start();x.join();y.join();System.out.println("Fixed transfers complete: "+a.balance+" "+b.balance);}}

@@ -1,0 +1,2 @@
+import java.util.concurrent.*;
+public class PoolDemo {public static void main(String[] a)throws Exception{ExecutorService p=Executors.newFixedThreadPool(3);for(int i=1;i<=10;i++){final int id=i;p.submit(()->{System.out.println(Thread.currentThread().getName()+" task "+id);try{Thread.sleep(50);}catch(Exception e){}});}p.shutdown();p.awaitTermination(5,TimeUnit.SECONDS);System.out.println("Done");}}

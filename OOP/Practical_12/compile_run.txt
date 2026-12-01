@@ -1,0 +1,13 @@
+JDK 17+ required.
+
+Part A:
+  cd PartA
+  javac *.java
+  java CollectionsDemo
+
+Part B:
+  cd PartB
+  javac *.java
+  java MiniBank
+
+For later packaged practicals, see the README inside PartB.

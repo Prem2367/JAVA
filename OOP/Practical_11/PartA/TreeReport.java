@@ -1,0 +1,1 @@
+import java.nio.file.*;import java.nio.file.attribute.*;public class TreeReport{public static void main(String[]a)throws Exception{Path root=Path.of(".");try(var s=Files.walk(root)){s.filter(Files::isRegularFile).forEach(p->{try{System.out.println(p+" "+Files.size(p)+" bytes");}catch(Exception e){}});}}}

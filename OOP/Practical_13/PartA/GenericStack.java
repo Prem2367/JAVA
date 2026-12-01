@@ -1,0 +1,2 @@
+class GenericStack<T>{private Object[] a;private int top=-1;GenericStack(int n){a=new Object[n];}void push(T x){if(top==a.length-1)throw new IllegalStateException("Full");a[++top]=x;}@SuppressWarnings("unchecked")T pop(){if(top<0)throw new IllegalStateException("Empty");return (T)a[top--];}}
+public class GenericStackDemo{public static void main(String[]a){GenericStack<String>s=new GenericStack<>(3);s.push("A");s.push("B");System.out.println(s.pop());GenericStack<Integer>n=new GenericStack<>(3);n.push(10);System.out.println(n.pop());}}
